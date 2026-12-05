@@ -22,14 +22,9 @@ connectDB()
 
 app.post("/signup", async (req, res) => {
 
-    const user = new User({
-        firstName: "Murugan",
-        lastName: "R",
-        email: "murugaabi3@gmail.com"
-    })
-
+    const reqBody = req.body
+    const user = new User(reqBody)
     await user.save();
-
     res.send("User saved successfully ")
 
 })
