@@ -2,10 +2,15 @@ import "dotenv/config";
 import express from "express";
 import connectDB from "./config/database.js";
 import User from "./model/user.js";
+
 const app = express();
-
-
 app.use(express.json());
+
+app.get("/user", async (req, res) => {
+    const userEmailId = req.body.email
+    const user = await User.findOne({ email: userEmailId })
+    res.send(user)
+})
 
 connectDB()
     .then(() => {
